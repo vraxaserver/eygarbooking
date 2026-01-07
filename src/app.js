@@ -22,6 +22,7 @@ export function buildApp() {
 
     app.use(cors({
         origin: [
+            "https://dev.eygar.com",
             "http://localhost:3000",
             "http://127.0.0.1:3000"
         ],
@@ -29,6 +30,8 @@ export function buildApp() {
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allowedHeaders: ["Content-Type", "Authorization"],
     }));
+
+    app.set("trust proxy", 1);
 
     app.use(express.json({ limit: "1mb" }));
 
