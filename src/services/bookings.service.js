@@ -39,9 +39,10 @@ export class BookingsService {
         ensureDateOrder(payload.check_in_date, payload.check_out_date);
 
 
-        if (payload.subtotal_amount + payload.cleaning_fee + payload.service_fee !== payload.total_amount) {
+        const calcTotal = Number(payload.subtotal_amount || 0) + Number(payload.cleaning_fee || 0) + Number(payload.service_fee || 0);
+        if (Math.abs(calcTotal - Number(payload.total_amount || 0)) > 0.05) {
             throw errors.badRequest(
-                "total_amount_cents must equal subtotal_amount_cents + fees_amount_cents"
+                "total_amount must equal subtotal_amount + cleaning_fee + service_fee"
             );
         }
 

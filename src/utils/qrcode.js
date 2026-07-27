@@ -19,21 +19,24 @@ export async function ensureDir(dirPath) {
  */
 export async function generateQrPngFile({ payloadString, bookingId }) {
     const token = generateQrToken();
-
-    // Example filename: booking_<id>_<token>.png
     const filename = `booking_${bookingId}_${token}.png`;
 
-    const qrDir = path.resolve(process.cwd(), "src/static/qrcodes");
-    await ensureDir(qrDir);
+    try {
+        const qrDir = path.resolve(process.cwd(), "src/static/qrcodes");
+        await ensureDir(qrDir);
 
-    const filePath = path.join(qrDir, filename);
+        const filePath = path.join(qrDir, filename);
 
-    await QRCode.toFile(filePath, payloadString, {
-        type: "png",
-        errorCorrectionLevel: "H",
-        margin: 1,
-        width: 512,
-    });
+        await QRCode.toFile(filePath, payloadString, {
+            type: "png",
+            errorCorrectionLevel: "H",
+            margin: 1,
+            width: 512,
+        });
 
-    return { token, filename, filePath };
+        return { token, filename, filePath };
+    } catch (err) {
+        console.error("QR Code generation error (non-fatal):", err);
+        return { token, filename, filePath: "" };
+    }
 }

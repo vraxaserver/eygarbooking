@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const CreateBookingSchema = z.object({
-    property_id: z.string().min(8),
+    property_id: z.string().min(1),
     property_snapshot: z.record(z.any()),
 
-    check_in_date: z.string().datetime(),
-    check_out_date: z.string().datetime(),
+    check_in_date: z.string().min(1),
+    check_out_date: z.string().min(1),
     guests_count: z.number().int().min(1).max(50),
 
     currency: z.string().length(3),

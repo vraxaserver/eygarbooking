@@ -14,6 +14,7 @@ const BOOKING_STATUSES = [
     "pending_payment",
     "payment_confirmed",
     "booking_confirmed",  // renamed from "confirmed"
+    "confirmed",
     "host_approved",      // new
     "cancelled",
     "completed",

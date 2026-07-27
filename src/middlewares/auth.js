@@ -5,6 +5,12 @@ import { config } from "../config/index.js";
 
 const cache = new LRUCache({ max: 5000, ttl: config.auth.cacheTtlMs });
 
+function buildFullUrl(baseUrl, subPath) {
+    const b = (baseUrl || "").replace(/\/+$/, "");
+    const p = (subPath || "").replace(/^\/+/, "");
+    return `${b}/${p}`;
+}
+
 export async function authenticate(req, _res, next) {
     try {
         const auth = req.headers.authorization;
@@ -21,14 +27,8 @@ export async function authenticate(req, _res, next) {
             return next();
         }
 
-        const verifyUrl = new URL(
-            config.auth.verifyPath,
-            config.auth.baseUrl
-        ).toString();
-        const meUrl = new URL(
-            config.auth.mePath,
-            config.auth.baseUrl
-        ).toString();
+        const verifyUrl = buildFullUrl(config.auth.baseUrl, config.auth.verifyPath);
+        const meUrl = buildFullUrl(config.auth.baseUrl, config.auth.mePath);
 
         const verifyRes = await httpJson({
             url: verifyUrl,

@@ -1,8 +1,11 @@
 services:
   api:
     build: .
+    container_name: eygarbooking
     ports:
       - "3007:3007"
     env_file:
       - ./.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
