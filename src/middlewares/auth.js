@@ -56,11 +56,14 @@ export async function authenticate(req, _res, next) {
         const user = {
             id: meRes.data.id,
             email: meRes.data.email,
+            phone_number: meRes.data.phone_number,
+            phone: meRes.data.phone_number,
             first_name: meRes.data.first_name,
             last_name: meRes.data.last_name,
             avatar_url: meRes.data.avatar_url,
             stripe_customer_id: meRes.data.stripe_customer_id,
             is_email_verified: meRes.data.is_email_verified,
+            is_phone_verified: meRes.data.is_phone_verified,
             host_id: meRes.data?.eygar_host?.id,
             vendor_id: meRes.data?.eygar_vendor?.id,
         };

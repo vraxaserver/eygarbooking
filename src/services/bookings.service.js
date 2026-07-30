@@ -63,14 +63,16 @@ export class BookingsService {
         const userSnapshot = {
             id: user.id,
             email: user.email,
+            phone_number: user.phone_number || user.phone,
+            phone: user.phone || user.phone_number,
             first_name: user.first_name,
             last_name: user.last_name,
             avatar_url: user.avatar_url,
             stripe_customer_id: user.stripe_customer_id,
             is_email_verified: user.is_email_verified,
+            is_phone_verified: user.is_phone_verified ?? Boolean(user.phone_number || user.phone),
             host_id: user.host_id,
             vendor_id: user.vendor_id,
-
         };
 
         const bookingObject = {
